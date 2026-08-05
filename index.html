@@ -120,9 +120,7 @@
             if (!empty($listaclientes)) {
                 foreach ($listaclientes as $cliente) { ?>
                     <tr>
-                        <td><?php echo $cliente->idcli; ?></td>
-                        <td><?php echo $cliente->nomcli; ?></td>
-                        <td><?php echo $cliente->telres_cli; ?></td>
+                      
                         <td>
                             <a href="editcli.php?idcli=<?php echo $cliente->idcli ?>" class="w3-btn w3-teal">
                                 <i class="fas fa-edit"></i>
