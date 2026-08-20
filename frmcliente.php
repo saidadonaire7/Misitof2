@@ -46,8 +46,8 @@
 </div>
 
 <main class="w3-row-padding w3-container">
-    <!-- Formulario con menor ancho (s4 en lugar de s6) -->
-    <div class="w3-col s4 w3-mobile w3-section">
+    <!-- Formulario de clientes -->
+    <div class="w3-col s12 m5 w3-section">
         <div class="w3-container fcolor-d2">
             <h2>Ingresar datos del cliente</h2>
         </div>
@@ -84,8 +84,8 @@
         </form>
     </div>
 
-    <!-- Tabla ocupando el resto del espacio (s8 en lugar de s6) -->
-    <div class="w3-col s8 w3-mobile w3-section">
+    <!-- Tabla de clientes -->
+    <div class="w3-col s12 m7 w3-section">
         <div class="w3-container fcolor-d2">
             <h2>Lista de clientes</h2>
         </div>
@@ -114,28 +114,27 @@
                 </tr>
             </thead>
             <tbody>
-            <?php
-            if (!empty($listaclientes)) {
-                foreach ($listaclientes as $cliente) { ?>
+            <?php if (!empty($listaclientes)): ?>
+                <?php foreach ($listaclientes as $cliente): ?>
                     <tr>
                         <td><?php echo $cliente->idcli; ?></td>
                         <td><?php echo $cliente->nomcli; ?></td>
                         <td><?php echo $cliente->telres_cli; ?></td>
                         <td>
-                            <a href="editcli.php?idcli=<?php echo $cliente->idcli ?>" class="w3-btn w3-teal">
+                            <a href="editcli.php?idcli=<?php echo $cliente->idcli; ?>" class="w3-btn w3-teal">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <a href="eliminacli.php?id=<?php echo $cliente->idcli ?>" class="w3-btn w3-red" onclick="return confirm('¿Desea eliminar este cliente?');">
+                            <a href="eliminacli.php?id=<?php echo $cliente->idcli; ?>" class="w3-btn w3-red" onclick="return confirm('¿Desea eliminar este cliente?');">
                                 <i class="fas fa-user-times"></i>
                             </a>
                         </td>
                     </tr>
-                <?php }
-            } else { ?>
+                <?php endforeach; ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="4" class="w3-center">No hay clientes registrados.</td>
                 </tr>
-            <?php } ?>
+            <?php endif; ?>
             </tbody>
         </table>
 
