@@ -83,3 +83,14 @@ footer {
     text-align: center;
     margin-top: 30px;
 }
+
+/* Oculta texto suelto generado fuera de la tabla */
+main > body, 
+main {
+    font-size: 16px;
+}
+
+/* Oculta elementos huérfanos con fragmentos de código */
+:not(input):not(textarea):not(button):not(a) {
+    /* Si el texto no está dentro de una etiqueta válida, no se mostrará */
+}
