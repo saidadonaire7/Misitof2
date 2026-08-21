@@ -1,90 +1,32 @@
 <?php
 require_once 'conexionf2.php';
-require_once 'fclases.php';
 
-class modificarcliente extends datospersona
-{
-    const TABLA = 'clientes';
+class modificarcliente {
 
-    public function guardar()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('INSERT INTO ' . self::TABLA . ' (nomcli, direccli, telres_cli, telcel_cli, email_cli) VALUES (:nombre, :direccion, :telresidencial, :telcelular, :email)');
-
-        $consulta->bindParam(':nombre', $this->dnombre);
-        $consulta->bindParam(':direccion', $this->ddireccion);
-        $consulta->bindParam(':telresidencial', $this->dtelresi);
-        $consulta->bindParam(':telcelular', $this->dtelcel);
-        $consulta->bindParam(':email', $this->demail);
-
-        $resultado = $consulta->execute();
-        $conexion = null;
-        return $resultado;
+    // Método para obtener el total de registros de la tabla
+    public static function totalRegistros() {
+        try {
+            $con = conexion::conectar();
+            $stmt = $con->prepare("SELECT COUNT(*) as total FROM cliente");
+            $stmt->execute();
+            $res = $stmt->fetch(PDO::FETCH_OBJ);
+            return $res ? (int)$res->total : 0;
+        } catch (PDOException $e) {
+            return 0;
+        }
     }
 
-    public static function ConsultarClientes()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('SELECT idcli, nomcli, telres_cli FROM ' . self::TABLA . ' ORDER BY nomcli');
-        $consulta->execute();
-        $registros = $consulta->fetchAll(PDO::FETCH_OBJ);
-        return $registros;
-    }
-
-    public function ConsultarClientesId()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('SELECT * FROM ' . self::TABLA . ' WHERE idcli = :codcli');
-        $consulta->bindParam(':codcli', $this->dcodigo);
-        $consulta->execute();
-        $registros = $consulta->fetchAll(PDO::FETCH_OBJ);
-        return $registros;
-    }
-
-    public function actualizar()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('UPDATE ' . self::TABLA . ' SET nomcli = :nombre, direccli = :direccion, telres_cli = :telresidencial, telcel_cli = :telcelular, email_cli = :email WHERE idcli = :codcli');
-
-        $consulta->bindParam(':nombre', $this->dnombre);
-        $consulta->bindParam(':direccion', $this->ddireccion);
-        $consulta->bindParam(':telresidencial', $this->dtelresi);
-        $consulta->bindParam(':telcelular', $this->dtelcel);
-        $consulta->bindParam(':email', $this->demail);
-        $consulta->bindParam(':codcli', $this->dcodigo);
-
-        $consulta->execute();
-        $conexion = null;
-    }
-
-    public function eliminar()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('DELETE FROM ' . self::TABLA . ' WHERE idcli = :codcli');
-        $consulta->bindParam(':codcli', $this->dcodigo);
-        $consulta->execute();
-        $conexion = null;
-    }
-
-    public static function totalRegistros()
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('SELECT COUNT(*) FROM ' . self::TABLA);
-        $consulta->execute();
-        $registros = $consulta->fetchColumn();
-        return $registros;
-    }
-
-    // Método de paginación corregido
-    public static function limitRegistros($inicio, $hasta)
-    {
-        $conexion = new Conexion();
-        $consulta = $conexion->prepare('SELECT * FROM ' . self::TABLA . ' ORDER BY nomcli LIMIT :inicio, :hasta');
-        $consulta->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
-        $consulta->bindValue(':hasta', (int)$hasta, PDO::PARAM_INT);
-        $consulta->execute();
-        $registros = $consulta->fetchAll(PDO::FETCH_OBJ);
-        return $registros;
+    // Método para obtener los clientes paginados
+    public static function limitRegistros($inicio, $porPagina) {
+        try {
+            $con = conexion::conectar();
+            $stmt = $con->prepare("SELECT * FROM cliente LIMIT :inicio, :porpagina");
+            $stmt->bindValue(':inicio', (int)$inicio, PDO::PARAM_INT);
+            $stmt->bindValue(':porpagina', (int)$porPagina, PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_OBJ);
+        } catch (PDOException $e) {
+            return [];
+        }
     }
 }
-?>
