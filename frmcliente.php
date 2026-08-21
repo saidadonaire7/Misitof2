@@ -97,7 +97,7 @@
         $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
         if ($paginaActual < 1) $paginaActual = 1;
 
-        $totalClientes = modificarcliente::totalRegistros();
+        $totalClientes = (int)modificarcliente::totalRegistros();
         $totalPaginas = ceil($totalClientes / $porPagina);
 
         $inicio = ($paginaActual - 1) * $porPagina;
@@ -117,9 +117,9 @@
             <?php if (!empty($listaclientes)): ?>
                 <?php foreach ($listaclientes as $cliente): ?>
                     <tr>
-                        <td><?php echo $cliente->idcli; ?></td>
-                        <td><?php echo $cliente->nomcli; ?></td>
-                        <td><?php echo $cliente->telres_cli; ?></td>
+                        <td><?php echo htmlspecialchars($cliente->idcli); ?></td>
+                        <td><?php echo htmlspecialchars($cliente->nomcli); ?></td>
+                        <td><?php echo htmlspecialchars($cliente->telres_cli); ?></td>
                         <td>
                             <a href="editcli.php?idcli=<?php echo $cliente->idcli; ?>" class="w3-btn w3-teal">
                                 <i class="fas fa-edit"></i>
